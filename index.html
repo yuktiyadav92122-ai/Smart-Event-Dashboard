@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+      body{
+        background: linear-gradient(135deg, #6fe7dd, #5fa8d3);
+        padding:20px;
+        font-family: Arial, sans-serif;
+        margin:0;
+        
+      }
+
+
+      h1{
+        text-align: center;
+        background-color: white;
+        color: rgb(100, 182, 209);
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+      }
+
+
+      #maincontainer{
+        display: flex;
+        gap: 20px;
+      }
+
+
+      #container-a{
+        display: flex;
+        flex-direction: column;
+        height: 50%;
+        width: 50%;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px auto;
+        justify-content: flex-start;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+
+      #container-b{
+        display: flex;
+        flex-direction: column;
+        height: 50%;
+        width: 50%;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px auto;
+        justify-content: flex-start;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+
+      h3{
+        text-align: center;
+        color: rgb(100, 182, 209);
+        font-size: 30px;
+        }
+
+
+      form{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        }
+
+
+      label{
+        font-size: 20px;
+        color: black;
+        }
+
+
+      input,select,textarea{
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid rgb(45, 109, 131);
+        }
+
+
+      button{
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+        background-color: rgb(71, 194, 67);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        background: linear-gradient(45deg, #4CAF50, #81C784);
+        }
+
+
+      button:hover{
+        transform: scale(1.05);
+        background: linear-gradient(45deg, #29662c, #66BB6A);
+        }
+
+
+      select{
+        padding: 10px;
+        }
+
+
+      textarea,input,select{
+        font-size: 16px;
+        width: 100%;
+        box-sizing: border-box;
+        background-color: rgb(206, 235, 245);
+        }
+
+
+      #container-b{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        }
+
+
+      #clearbtn,#addsamplebtn{
+        width: 48%;
+        display: flex;
+        justify-content: space-between;
+       }
+
+      #eventcontainer{
+        margin: 5px 0;
+        background-color:lightblue;
+        padding: 10px;
+        border-radius:20px;
+      }
+
+      .card{
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      h2{
+        color: rgb(45, 109, 131);
+        font-size: 24px;
+        margin-bottom: 15px;
+      }
+
+      
+
+    </style>
+</head>
+<body>
+    <h1>🎯 Smart Event Dashboard</h1>
+    <div id="maincontainer">
+    <div id="container-a">
+        <h3>Add New Event</h3>
+        <form action="">
+            <label for="eventtitle">Event title:</label>
+            <input type="text" name="" id="eventtitle">
+
+            <label for="eventdate">Event Date:</label>
+            <input type="date" name="" id="eventdate">
+
+            <label for="eventcategory">Event category:</label>
+            <select name="" id="eventcategory">
+                <option value="conference">conference</option>
+                <option value="webinar">webinar</option>
+                <option value="meetup">meetup</option>
+                <option value="workshop">workshop</option>
+                <option value="social">social</option>
+            </select>
+
+            <label for="eventdescription">description:</label>
+            <textarea name="" id="eventdescription"></textarea>
+
+            <button type="submit">Add Event</button>
+
+        </form> 
+
+    </div>
+
+
+    
+
+    <div id="container-b">
+        <h3>my events</h3>
+         <div>
+         <button id="clearbtn">clear all events</button><br><br>
+         <button id="addsamplebtn">add sample events</button>
+         </div>
+        <div id="eventcontainer">
+            <h4>no events yet</h4>
+        </div>
+
+    </div>
+</div>
+
+<div class="card wide">
+    <h2>DOM Manipulation Demo</h2>
+    <div class="key-box" id="keyDisplay">You Pressed: </div>
+  </div>
+
+
+
+
+
+    <script>
+        let form=document.querySelector("form");
+        let eventtitle=document.getElementById("eventtitle");
+        let eventdate=document.getElementById("eventdate");
+        let eventcategory=document.getElementById("eventcategory");
+        let eventdescription=document.getElementById("eventdescription");
+        let eventcontainer=document.getElementById("eventcontainer");
+        let isempty=true;   
+
+
+        function addEventFunction(event){
+            event.preventDefault();
+           let card = document.createElement("div");
+
+           card.innerHTML = `<h4>${eventtitle.value}</h4>
+                             <span>${eventdate.value}</span>
+                             <span>${eventcategory.value}</span>
+                             <p>${eventdescription.value}</p>
+                             <button>X</button>`;
+
+
+            
+             if(isempty){
+                eventcontainer.innerHTML="";
+            }
+            eventcontainer.append(card)
+            isempty=false;
+
+
+
+        }
+
+        form.addEventListener("submit",addEventFunction)
+
+        //clearallevents
+        let clearbtn=document.getElementById("clearbtn");
+        clearbtn.addEventListener("click",function(){
+            eventcontainer.innerHTML="";
+            isempty=true;
+        })
+
+        //addsampleevents------
+        let addsamplebtn=document.getElementById("addsamplebtn");
+        addsamplebtn.addEventListener("click",function(){
+            let sampleEvents=[
+                {
+                    title:"Tech Conference 2024",
+                    date:"2024-09-15",
+                    category:"conference",
+                    description:"Join us for a day of tech talks and networking."
+                },
+                {
+                    title:"Web Development Webinar",
+                    date:"2024-10-01",
+                    category:"webinar",
+                    description:"Learn the latest in web development trends."
+                },
+                {
+                    title:"Local Meetup",
+                    date:"2024-11-20",
+                    category:"meetup",
+                    description:"Connect with local professionals in your area."
+                }
+            ];
+
+            sampleEvents.forEach(ev=>{
+                eventtitle.value=ev.title;
+                eventdate.value=ev.date;
+                eventcategory.value=ev.category;
+                eventdescription.value=ev.description;
+                addEventFunction(new Event("submit"));
+            })
+        })
+
+
+
+
+
+
+
+
+
+
+        document.addEventListener("keydown", (e) => {
+  document.getElementById("keyDisplay").textContent =
+    "You Pressed: " + e.key;
+});
+       
+
+    
+        
+
+    </script>
+</body>
+</html>
